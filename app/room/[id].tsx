@@ -48,6 +48,12 @@ export default function RoomScreen() {
     router.back();
   };
 
+  // Leave the room screen without leaving the room itself; the room stays live.
+  const minimize = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
+
   const onListenerPress = (userId: string, handRaised: boolean) => {
     if (isHost && handRaised) {
       Alert.alert('Invite to speak?', 'Bring this listener up on stage.', [
@@ -71,7 +77,7 @@ export default function RoomScreen() {
           </View>
           <Text style={[styles.title, { color: colors.text }]}>{room.title}</Text>
         </View>
-        <Pressable onPress={leave} accessibilityLabel="Minimize" style={styles.iconBtn}>
+        <Pressable onPress={minimize} accessibilityLabel="Minimize" style={styles.iconBtn}>
           <Text style={{ fontSize: 20, color: colors.textMuted }}>▽</Text>
         </Pressable>
       </View>

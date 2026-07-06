@@ -18,6 +18,17 @@ export default function ProfileScreen() {
   const [avatar, setAvatar] = useState(user.avatar);
   const [saved, setSaved] = useState(false);
 
+  // Re-sync the form when the stored profile loads/changes (e.g. async hydration on
+  // launch). Resetting during render is React's recommended alternative to an effect.
+  const [syncedUser, setSyncedUser] = useState(user);
+  if (syncedUser !== user) {
+    setSyncedUser(user);
+    setName(user.name);
+    setUsername(user.username);
+    setBio(user.bio ?? '');
+    setAvatar(user.avatar);
+  }
+
   const hosting = rooms.filter((r) =>
     r.participants.some((p) => p.user.id === user.id && p.role === 'host')
   ).length;
