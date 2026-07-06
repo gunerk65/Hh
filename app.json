@@ -1,25 +1,47 @@
 {
   "expo": {
-    "name": "hiya",
-    "slug": "hiya",
+    "name": "Wortex",
+    "slug": "wortex",
+    "scheme": "wortex",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
+    "userInterfaceStyle": "automatic",
     "android": {
+      "package": "com.wortex.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#6C4BF4",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wortex.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Wortex uses your microphone so you can speak in live audio rooms."
+      }
+    },
     "web": {
+      "bundler": "metro",
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#6C4BF4",
+          "dark": { "backgroundColor": "#0F0D1A" }
+        }
+      ]
+    ],
+    "extra": {
+      "agoraAppId": "4d212f22325d4019a8d8fe88e12d292f"
     }
   }
 }
